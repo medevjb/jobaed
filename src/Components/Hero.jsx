@@ -27,7 +27,7 @@ export default function Hero({ settings }) {
                     <h1>
                         {settings.greeting} <span className="slim-font">{settings.im}</span> {settings.name}<br />
                         <span className="paint-font">{settings.role_highlight}</span><br />
-                        <span className="slim-font">{settings.amp}</span> {settings.role_secondary}
+                        {settings.role_secondary}
                     </h1>
                     <p>{settings.intro}</p>
 
@@ -35,7 +35,7 @@ export default function Hero({ settings }) {
                         <a href={settings.cta_primary_href} className="btn btn-primary">
                             <i className={settings.cta_primary_icon}></i> {settings.cta_primary_label}
                         </a>
-                        <a href={settings.cta_secondary_href} className="btn btn-outline">
+                        <a href={settings.cta_secondary_href} download className="btn btn-outline">
                             <i className={settings.cta_secondary_icon}></i> {settings.cta_secondary_label}
                         </a>
                     </div>
@@ -90,28 +90,10 @@ export default function Hero({ settings }) {
                             </span>
                         </div>
 
-                        {/* Bottom-Right: Client Satisfaction & Avatars */}
+                        {/* Bottom-Right: Team leadership */}
                         <div className="hero-float-card float-bottom-right">
                             <div className="float-metric">{settings.badge3_metric}</div>
                             <span className="float-subtitle">{settings.badge3_subtitle}</span>
-                            <div className="float-avatars-row">
-                                <img
-                                    className="avatar-circle"
-                                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80"
-                                    alt="Client"
-                                />
-                                <img
-                                    className="avatar-circle"
-                                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80"
-                                    alt="Client"
-                                />
-                                <img
-                                    className="avatar-circle"
-                                    src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&auto=format&fit=crop&q=80"
-                                    alt="Client"
-                                />
-                                <span className="avatar-circle avatar-more" title="More Clients">+</span>
-                            </div>
                         </div>
                     </div>
                 </div>

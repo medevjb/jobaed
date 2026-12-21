@@ -17,7 +17,7 @@ export default function useReveal() {
                     }
                 });
             },
-            { root: null, rootMargin: '0px', threshold: 0.1 }
+            { root: null, rootMargin: '0px', threshold: 0 }
         );
 
         observer.observe(el);

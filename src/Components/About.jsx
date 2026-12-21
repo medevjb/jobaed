@@ -57,9 +57,9 @@ export default function About({ settings }) {
                                     <code>
                                         <span className="keyword">class</span> <span className="class">Developer</span> &#123;{'\n'}
                                         {'    '}<span className="keyword">public</span> <span className="variable">$name</span> = <span className="string">'Jobaed Bhuiyan'</span>;{'\n'}
-                                        {'    '}<span className="keyword">public</span> <span className="variable">$stack</span> = [<span className="string">'Laravel'</span>, <span className="string">'Vue'</span>, <span className="string">'AWS'</span>];{'\n\n'}
+                                        {'    '}<span className="keyword">public</span> <span className="variable">$stack</span> = [<span className="string">'Laravel'</span>, <span className="string">'React'</span>, <span className="string">'MySQL'</span>];{'\n\n'}
                                         {'    '}<span className="keyword">public function</span> <span className="function">build</span>() &#123;{'\n'}
-                                        {'        '}<span className="keyword">return</span> <span className="string">"Scalable Solutions"</span>;{'\n'}
+                                        {'        '}<span className="keyword">return</span> <span className="string">"Web apps and APIs"</span>;{'\n'}
                                         {'    '}&#125;{'\n'}
                                         &#125;
                                     </code>

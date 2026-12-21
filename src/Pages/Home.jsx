@@ -5,7 +5,6 @@ import About from '../Components/About';
 import Skills from '../Components/Skills';
 import Projects from '../Components/Projects';
 import EducationExperience from '../Components/EducationExperience';
-import Testimonials from '../Components/Testimonials';
 import Contact from '../Components/Contact';
 
 const marqueeSetOne = {
@@ -13,8 +12,8 @@ const marqueeSetOne = {
         { icon: 'fab fa-laravel', label: 'Laravel' },
         { icon: 'fab fa-php', label: 'PHP' },
         { icon: 'fas fa-database', label: 'MySQL' },
-        { icon: 'fab fa-aws', label: 'AWS' },
-        { icon: 'fab fa-docker', label: 'Docker' },
+        { icon: 'fab fa-react', label: 'React' },
+        { icon: 'fab fa-github', label: 'GitHub' },
     ],
     bottom: [
         { icon: 'fab fa-vuejs', label: 'Vue.js' },
@@ -30,8 +29,8 @@ const marqueeSetTwo = {
         { icon: 'fab fa-laravel', label: 'Laravel' },
         { icon: 'fab fa-php', label: 'PHP' },
         { icon: 'fas fa-database', label: 'MySQL' },
-        { icon: 'fab fa-aws', label: 'AWS' },
-        { icon: 'fab fa-docker', label: 'Docker' },
+        { icon: 'fab fa-react', label: 'React' },
+        { icon: 'fab fa-github', label: 'GitHub' },
         { icon: 'fab fa-vuejs', label: 'Vue.js' },
     ],
     bottom: [
@@ -49,13 +48,11 @@ export default function Home({
     skills,
     projects,
     timelineItems,
-    testimonials,
     heroSettings,
     aboutSettings,
     skillsHeaderSettings,
     projectsHeaderSettings,
     contactSettings,
-    testimonialsHeaderSettings,
 }) {
 
     return (
@@ -74,7 +71,6 @@ export default function Home({
             <Skills skills={skills} settings={skillsHeaderSettings} />
             <EducationExperience items={timelineItems} />
             <Projects projects={projects} settings={projectsHeaderSettings} />
-            <Testimonials testimonials={testimonials} settings={testimonialsHeaderSettings} />
 
             <LogoMarquee
                 className="logo-running-section-2"

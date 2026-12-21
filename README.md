@@ -8,8 +8,6 @@ Standalone React and Vite copy of the public portfolio. No PHP, MySQL, credentia
 - Run `npm run build` to generate static HTML and assets in `dist/`. Run `npm run preview` to check that build.
 - For Vercel, import this folder as its own repository or select it as the project root. Use Vite, build command `npm run build`, output `dist`. No environment variables are needed.
 
-Edit `src/content.json` and rebuild to change the portfolio. The starting data is a snapshot of the locally seeded homepage. Replace the sample projects, testimonials, social links and placeholder images before publishing. The Download CV link currently points to contact. To supply a CV, add a PDF under public and set heroSettings.cta_secondary_href to its root-relative URL.
+Edit `src/content.json` and rebuild to update the portfolio. To add a project screenshot, place it in `public/images/` and change that project's `image` from null to a path such as `"/images/nimorai.webp"`. Tall screenshots pan on hover. Without a screenshot, each project displays its own icon.
 
-The contact form opens the visitor's mail app with a draft. It does not send email on a server. Styles, icons and portraits live under public. Google Fonts, Font Awesome and sample project and testimonial images use external services.
-
-The public components originate from portfolio2025 revision a92798f. Laravel admin, authentication, database access and repository startup scripts are excluded.
+Replace `public/Jobaed_Bhuiyan_Resume.pdf` to update the résumé download. This file and the listed contact information are public when deployed. The form opens an email draft in the visitor's mail app.

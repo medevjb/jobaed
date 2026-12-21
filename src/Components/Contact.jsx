@@ -42,9 +42,17 @@ export default function Contact({ settings, socialLinks }) {
                             </div>
                         </div>
 
+                        <div className="info-card">
+                            <div className="icon-box"><i className="fas fa-phone"></i></div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p><a href={`tel:${settings.phone.replaceAll(' ', '')}`}>{settings.phone}</a></p>
+                            </div>
+                        </div>
+
                         <div className="social-links">
                             {socialLinks.filter((link) => link.show_in_contact).map((link) => (
-                                <a href={link.url} className="social-btn" key={link.id}>
+                                <a aria-label={link.platform} href={link.url} className="social-btn" key={link.id}>
                                     <i className={link.icon}></i>
                                 </a>
                             ))}

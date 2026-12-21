@@ -62,6 +62,8 @@ function TechPill({ item }) {
 
 export default function EducationExperience({ items = [] }) {
     const [ref, visible] = useReveal();
+    const work = items.filter(item => item.category === 'experience');
+    const education = items.filter(item => item.category === 'education');
 
     return (
         <section
@@ -69,14 +71,6 @@ export default function EducationExperience({ items = [] }) {
             ref={ref}
             className={`education-experience-section fade-in-up ${visible ? 'visible' : ''}`}
         >
-            {/* Background Outline Watermarks */}
-            <div className="ee-watermark ee-watermark-education" aria-hidden="true">
-                EDUCATION
-            </div>
-            <div className="ee-watermark ee-watermark-experience" aria-hidden="true">
-                EXPERIENCE
-            </div>
-
             <div className="container">
                 {/* Standardized Section Header */}
                 <div className="section-header text-center">
@@ -85,7 +79,7 @@ export default function EducationExperience({ items = [] }) {
                         Education &amp; <span className="gradient-text">Experience</span>
                     </h2>
                     <p className="section-subtitle">
-                        A detailed timeline of my academic background and professional journey.
+                        Work, education and professional training in software development.
                     </p>
                 </div>
 
@@ -96,12 +90,18 @@ export default function EducationExperience({ items = [] }) {
 
                     {/* Timeline Items */}
                     <div className="ee-timeline-items">
-                        {items.map((item, index) => {
+                        {[...work, ...education].map((item, index) => {
                             const isLeft = index % 2 === 0;
                             const isEducation = item.category === 'education';
 
                             return (
                                 <div key={item.id} className="ee-timeline-row-wrapper">
+                                    {(index === work.length - 1 || index === work.length) && (
+                                        <div aria-hidden="true"
+                                            className={`ee-watermark ee-watermark-${item.category} ${isLeft ? 'on-right' : 'on-left'}`}>
+                                            {item.category}
+                                        </div>
+                                    )}
                                     {item.is_career_start_marker && (
                                         <div className="ee-diagonal-divider" aria-hidden="true">
                                             <div className="ee-transition-marker">

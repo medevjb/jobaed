@@ -76,7 +76,7 @@ export default function MainLayout({ children, navLinks, socialLinks, siteSettin
                             <p>{footer.brand_blurb}</p>
                             <div className="footer-social">
                                 {socialLinks.filter((link) => link.show_in_footer).map((link) => (
-                                    <a href={link.url} key={link.id}><i className={link.icon}></i></a>
+                                    <a aria-label={link.platform} href={link.url} key={link.id}><i className={link.icon}></i></a>
                                 ))}
                             </div>
                         </div>
@@ -102,7 +102,7 @@ export default function MainLayout({ children, navLinks, socialLinks, siteSettin
 
                     <div className="footer-bottom">
                         <p>&copy; {new Date().getFullYear()} {siteSettings?.meta?.copyright_name}. All rights reserved.</p>
-                        <p className="built-with">Built with <i className="fab fa-laravel text-red"></i> Laravel & <i className="fas fa-heart text-red"></i></p>
+                        <p className="built-with">Built with <i className="fab fa-react"></i> React & <i className="fas fa-heart text-red"></i></p>
                     </div>
                 </div>
             </footer>

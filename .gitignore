@@ -2,5 +2,5 @@ node_modules/
 dist/
 .ssr/
 .vercel/
-.env*
 .DS_Store
+config.bat
