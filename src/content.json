@@ -1,0 +1,534 @@
+{
+  "navLinks": [
+    {
+      "id": 1,
+      "label": "Home",
+      "anchor": "#home",
+      "show_in_footer": true,
+      "sort_order": 0,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 2,
+      "label": "About",
+      "anchor": "#about",
+      "show_in_footer": true,
+      "sort_order": 1,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 3,
+      "label": "Skills",
+      "anchor": "#skills",
+      "show_in_footer": false,
+      "sort_order": 2,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 4,
+      "label": "Experience",
+      "anchor": "#experience",
+      "show_in_footer": true,
+      "sort_order": 3,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 5,
+      "label": "Projects",
+      "anchor": "#projects",
+      "show_in_footer": true,
+      "sort_order": 4,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 6,
+      "label": "Contact",
+      "anchor": "#contact",
+      "show_in_footer": true,
+      "sort_order": 5,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    }
+  ],
+  "socialLinks": [
+    {
+      "id": 1,
+      "platform": "GitHub",
+      "icon": "fab fa-github",
+      "url": "#",
+      "show_in_contact": true,
+      "show_in_footer": true,
+      "sort_order": 0,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 2,
+      "platform": "LinkedIn",
+      "icon": "fab fa-linkedin-in",
+      "url": "#",
+      "show_in_contact": true,
+      "show_in_footer": true,
+      "sort_order": 1,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 3,
+      "platform": "Twitter",
+      "icon": "fab fa-twitter",
+      "url": "#",
+      "show_in_contact": true,
+      "show_in_footer": true,
+      "sort_order": 2,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 4,
+      "platform": "Instagram",
+      "icon": "fab fa-instagram",
+      "url": "#",
+      "show_in_contact": true,
+      "show_in_footer": false,
+      "sort_order": 3,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    }
+  ],
+  "siteSettings": {
+    "footer": {
+      "brand_blurb": "Building scalable, high-performance web applications with the TALL stack. Focused on clean code and elegant architecture.",
+      "cta_badge": "Open to work",
+      "cta_heading": "Have a project in mind?",
+      "cta_subtext": "Let's build something great together.",
+      "cta_email": "dev.jobaed@gmail.com"
+    },
+    "meta": {
+      "title": "Jobaed Bhuiyan (JB) - Laravel Developer",
+      "description": "Portfolio of Jobaed Bhuiyan, a Laravel Developer with 2+ years of experience.",
+      "copyright_name": "Jobaed Bhuiyan"
+    }
+  },
+  "skills": [
+    {
+      "id": 1,
+      "name": "Laravel",
+      "description": "Expert in building robust APIs and complex backends.",
+      "icon": "fab fa-laravel",
+      "color": "#ff2d20",
+      "sort_order": 0,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 2,
+      "name": "PHP",
+      "description": "Deep understanding of core PHP and OOP principles.",
+      "icon": "fab fa-php",
+      "color": "#777bb4",
+      "sort_order": 1,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 3,
+      "name": "Vue.js",
+      "description": "Creating dynamic and reactive user interfaces.",
+      "icon": "fab fa-vuejs",
+      "color": "#42b883",
+      "sort_order": 2,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 4,
+      "name": "MySQL",
+      "description": "Designing efficient schemas and optimizing queries.",
+      "icon": "fas fa-database",
+      "color": "#00758f",
+      "sort_order": 3,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 5,
+      "name": "Docker",
+      "description": "Containerization for consistent development environments.",
+      "icon": "fab fa-docker",
+      "color": "#2496ed",
+      "sort_order": 4,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 6,
+      "name": "Git",
+      "description": "Version control and collaborative workflow management.",
+      "icon": "fab fa-git-alt",
+      "color": "#f05032",
+      "sort_order": 5,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 7,
+      "name": "Livewire",
+      "description": "Building dynamic interfaces without leaving PHP.",
+      "icon": "fas fa-bolt",
+      "color": "#fb70a9",
+      "sort_order": 6,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    },
+    {
+      "id": 8,
+      "name": "Redis",
+      "description": "High-performance caching and queue management.",
+      "icon": "fas fa-server",
+      "color": "#dc382d",
+      "sort_order": 7,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "E-Commerce Platform",
+      "category": "web",
+      "description": "A scalable multi-vendor marketplace with real-time inventory, Stripe Connect payments, and advanced analytics dashboard.",
+      "tags": [
+        "Laravel",
+        "Vue.js",
+        "Redis",
+        "Stripe"
+      ],
+      "image_path": null,
+      "image_url": "https://placehold.co/600x400/1e293b/4f46e5?text=E-Commerce+Platform",
+      "github_url": null,
+      "live_url": null,
+      "sort_order": 0,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "image": "https://placehold.co/600x400/1e293b/4f46e5?text=E-Commerce+Platform"
+    },
+    {
+      "id": 2,
+      "title": "Food Delivery Mobile App",
+      "category": "mobile",
+      "description": "Native mobile application for food delivery with real-time GPS tracking, push notifications, and secure payment gateway.",
+      "tags": [
+        "Flutter",
+        "Laravel API",
+        "Firebase",
+        "Google Maps"
+      ],
+      "image_path": null,
+      "image_url": "https://placehold.co/600x400/1e293b/10b981?text=Food+Delivery+App",
+      "github_url": null,
+      "live_url": null,
+      "sort_order": 1,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "image": "https://placehold.co/600x400/1e293b/10b981?text=Food+Delivery+App"
+    },
+    {
+      "id": 3,
+      "title": "SaaS Task Management",
+      "category": "web",
+      "description": "Collaborative project management tool featuring real-time sockets, kanban boards, and team chat integration.",
+      "tags": [
+        "Laravel",
+        "Livewire",
+        "Tailwind",
+        "WebSockets"
+      ],
+      "image_path": null,
+      "image_url": "https://placehold.co/600x400/1e293b/f59e0b?text=SaaS+Dashboard",
+      "github_url": null,
+      "live_url": null,
+      "sort_order": 2,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "image": "https://placehold.co/600x400/1e293b/f59e0b?text=SaaS+Dashboard"
+    }
+  ],
+  "timelineItems": [
+    {
+      "id": 1,
+      "category": "education",
+      "icon_type": "graduation",
+      "year_label": "2010 - 2012",
+      "title": "Msc IT Master Degree",
+      "institution": "Harvard University, Cambridge, MA, United States",
+      "description": "Harvard University is an educational institution that offers graduate, professional, and research programs in the fields of and public health.",
+      "is_career_start_marker": false,
+      "sort_order": 0,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "tech_stack": []
+    },
+    {
+      "id": 2,
+      "category": "education",
+      "icon_type": "graduation",
+      "year_label": "2007 - 2010",
+      "title": "BCA Collage Complete Course",
+      "institution": "Columbia University, New York, NY, United States",
+      "description": "Columbia University is an educational institution that offers graduate, professional, and research programs in the fields of and public health.",
+      "is_career_start_marker": false,
+      "sort_order": 1,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "tech_stack": []
+    },
+    {
+      "id": 3,
+      "category": "education",
+      "icon_type": "school",
+      "year_label": "1999 - 2007",
+      "title": "High / Higher Secondary School",
+      "institution": "Princeton University, Princeton, NJ, United States",
+      "description": "Princeton University is an educational institution that offers graduate, professional, and research programs in the fields of and public health.",
+      "is_career_start_marker": false,
+      "sort_order": 2,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "tech_stack": []
+    },
+    {
+      "id": 4,
+      "category": "experience",
+      "icon_type": "building",
+      "year_label": "2020 - 2021",
+      "title": "Admin Template",
+      "institution": "3336 Southern Street Mineola, NY 11501",
+      "description": "Collaboration with visual designers: Working closely with visual designers to ensure that UI design elements align with the overall visual aesthetics and brand guidelines.",
+      "is_career_start_marker": true,
+      "sort_order": 3,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "tech_stack": [
+        {
+          "id": 1,
+          "timeline_item_id": 4,
+          "name": "Figma",
+          "type": "figma",
+          "sort_order": 0,
+          "created_at": "2026-12-19T17:33:12.000000Z",
+          "updated_at": "2026-12-19T17:33:12.000000Z"
+        },
+        {
+          "id": 2,
+          "timeline_item_id": 4,
+          "name": "Sketch",
+          "type": "sketch",
+          "sort_order": 1,
+          "created_at": "2026-12-19T17:33:12.000000Z",
+          "updated_at": "2026-12-19T17:33:12.000000Z"
+        },
+        {
+          "id": 3,
+          "timeline_item_id": 4,
+          "name": "Photoshop",
+          "type": "ps",
+          "sort_order": 2,
+          "created_at": "2026-12-19T17:33:12.000000Z",
+          "updated_at": "2026-12-19T17:33:12.000000Z"
+        },
+        {
+          "id": 4,
+          "timeline_item_id": 4,
+          "name": "Illustrator",
+          "type": "ai",
+          "sort_order": 3,
+          "created_at": "2026-12-19T17:33:12.000000Z",
+          "updated_at": "2026-12-19T17:33:12.000000Z"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "category": "experience",
+      "icon_type": "building",
+      "year_label": "2016 - 2019",
+      "title": "Unity Technologies",
+      "institution": "1519 White Oak Drive Kansas City, MO 64127",
+      "description": "Interaction design: Defining and designing user interactions, micro interactions, animations, and transitions to enhance the usability and delightfulness of the product.",
+      "is_career_start_marker": false,
+      "sort_order": 4,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "tech_stack": [
+        {
+          "id": 5,
+          "timeline_item_id": 5,
+          "name": "Figma",
+          "type": "figma",
+          "sort_order": 0,
+          "created_at": "2026-12-19T17:33:12.000000Z",
+          "updated_at": "2026-12-19T17:33:12.000000Z"
+        },
+        {
+          "id": 6,
+          "timeline_item_id": 5,
+          "name": "Photoshop",
+          "type": "ps",
+          "sort_order": 1,
+          "created_at": "2026-12-19T17:33:12.000000Z",
+          "updated_at": "2026-12-19T17:33:12.000000Z"
+        },
+        {
+          "id": 7,
+          "timeline_item_id": 5,
+          "name": "Illustrator",
+          "type": "ai",
+          "sort_order": 2,
+          "created_at": "2026-12-19T17:33:12.000000Z",
+          "updated_at": "2026-12-19T17:33:12.000000Z"
+        }
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "rating": "5.0/5",
+      "quote": "\"The user interface of this mobile app is incredibly intuitive and user-friendly. It's a joy to navigate and the performance is outstanding.\"",
+      "avatar_path": null,
+      "avatar_url": "https://i.pravatar.cc/100?img=9",
+      "name": "Sarah K.",
+      "role": "Manager of TechCorp",
+      "sort_order": 0,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "avatar": "https://i.pravatar.cc/100?img=9"
+    },
+    {
+      "id": 2,
+      "rating": "5.0/5",
+      "quote": "\"Working with Jobaed was a game-changer for our business. He transformed our legacy system into a modern, scalable application.\"",
+      "avatar_path": null,
+      "avatar_url": "https://i.pravatar.cc/100?img=11",
+      "name": "Michael R.",
+      "role": "CEO of StartUp Inc",
+      "sort_order": 1,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "avatar": "https://i.pravatar.cc/100?img=11"
+    },
+    {
+      "id": 3,
+      "rating": "4.9/5",
+      "quote": "\"Exceptional attention to detail and code quality. The API integration was seamless and the documentation provided was excellent.\"",
+      "avatar_path": null,
+      "avatar_url": "https://i.pravatar.cc/100?img=33",
+      "name": "David L.",
+      "role": "CTO at InnovateX",
+      "sort_order": 2,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "avatar": "https://i.pravatar.cc/100?img=33"
+    },
+    {
+      "id": 4,
+      "rating": "5.0/5",
+      "quote": "\"Delivered the project ahead of schedule and exceeded our expectations. A true professional who cares about the product.\"",
+      "avatar_path": null,
+      "avatar_url": "https://i.pravatar.cc/100?img=5",
+      "name": "Emily W.",
+      "role": "Product Owner",
+      "sort_order": 3,
+      "created_at": "2026-12-19T17:33:12.000000Z",
+      "updated_at": "2026-12-19T17:33:12.000000Z",
+      "avatar": "https://i.pravatar.cc/100?img=5"
+    }
+  ],
+  "heroSettings": {
+    "greeting": "Hello,",
+    "im": "I'm",
+    "name": "Jobaed",
+    "role_highlight": "Laravel Developer",
+    "amp": "&",
+    "role_secondary": "Web Architect",
+    "intro": "I architect robust, scalable, and high-performance web applications. Specializing in the Laravel ecosystem, I turn complex business logic into elegant, maintainable code.",
+    "cta_primary_label": "View Projects",
+    "cta_primary_href": "#projects",
+    "cta_primary_icon": "fas fa-project-diagram",
+    "cta_secondary_label": "Download CV",
+    "cta_secondary_href": "#contact",
+    "cta_secondary_icon": "fas fa-download",
+    "stat1_target": "2",
+    "stat1_suffix": "+",
+    "stat1_label": "Years of\nExperience",
+    "stat2_target": "15",
+    "stat2_suffix": "+",
+    "stat2_label": "Projects\nCompleted",
+    "portrait_image": "/images/hero-profile-transparent.png",
+    "badge1_title": "Project Shipped!",
+    "badge1_subtitle": "Enterprise Laravel API",
+    "badge1_icon": "fas fa-envelope",
+    "badge2_title": "Laravel Developer",
+    "badge2_subtitle": "TALL Stack & Cloud",
+    "badge2_status": "Available",
+    "badge2_icon": "fab fa-laravel",
+    "badge3_metric": "100%",
+    "badge3_subtitle": "Client Satisfaction"
+  },
+  "aboutSettings": {
+    "badge": "Who I Am",
+    "title_prefix": "About",
+    "title_highlight": "Me",
+    "subtitle": "Passionate about building seamless web experiences.",
+    "paragraph1": "I am a dedicated Laravel Developer and Web Architect with over 2 years of experience in building robust, scalable web applications. My journey started with a curiosity for how things work on the web, which quickly turned into a passion for backend development.",
+    "paragraph2": "I specialize in the TALL stack (Tailwind, Alpine.js, Laravel, Livewire) and have a deep understanding of database design, API development, and server management. I believe in writing clean, maintainable code that not only solves problems but also stands the test of time.",
+    "highlight1_icon": "fas fa-rocket",
+    "highlight1_label": "Performance Optimized",
+    "highlight2_icon": "fas fa-shield-alt",
+    "highlight2_label": "Security First",
+    "highlight3_icon": "fas fa-code-branch",
+    "highlight3_label": "Clean Architecture"
+  },
+  "skillsHeaderSettings": {
+    "badge": "My Expertise",
+    "title_prefix": "Professional Core",
+    "title_highlight": "Skills",
+    "subtitle": "I am a highly focused backend developer with a passion for security, performance, and clean architecture."
+  },
+  "projectsHeaderSettings": {
+    "badge": "My Portfolio",
+    "title_prefix": "Featured",
+    "title_highlight": "Projects",
+    "description": "Explore a selection of my recent work, showcasing my expertise in building scalable and high-performance web applications.",
+    "cta_label": "View All Projects",
+    "cta_href": "#"
+  },
+  "contactSettings": {
+    "badge": "Get In Touch",
+    "title_prefix": "Let's Build Something",
+    "title_highlight": "Great",
+    "subtitle": "Have a project in mind? Let's discuss how we can work together.",
+    "email_label": "Email Me",
+    "email_value": "dev.jobaed@gmail.com",
+    "location_label": "Location",
+    "location_value": "Dhaka, Bangladesh"
+  },
+  "testimonialsHeaderSettings": {
+    "badge": "Testimonials",
+    "title_word1": "Thriving",
+    "title_word2": "Together",
+    "title_word3": "Testimonials",
+    "title_word4": "of",
+    "title_word5": "Success",
+    "subtitle": "Discover what our satisfied clients have to say about their experiences. Read these testimonials to learn how my services have made a difference.",
+    "stat_value": "15+",
+    "stat_label": "Happy Clients",
+    "rating_text": "4.9/5 Based on 15+ Reviews"
+  }
+}
