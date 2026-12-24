@@ -21,7 +21,7 @@ function MarqueeRow({ position, icons, repeat, reverse = false, duplicate = fals
 
 export default function LogoMarquee({ className, topIcons, bottomIcons, repeat = 10, duplicate = false }) {
     return (
-        <div className={className}>
+        <div className={className} aria-hidden="true" data-nosnippet="">
             <MarqueeRow position="top" icons={topIcons} repeat={repeat} duplicate={duplicate} />
             <MarqueeRow position="bottom" icons={bottomIcons} repeat={repeat} reverse duplicate={duplicate} />
         </div>

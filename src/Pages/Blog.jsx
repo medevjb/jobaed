@@ -118,7 +118,7 @@ function Article({ post }) {
                 <div>
                     <h1>{post.title}</h1>
                     <div className="byline">
-                        <a href="/#about">Jobaed Bhuiyan</a>
+                        <a href="/" rel="author">{content.siteSettings.meta.copyright_name}</a>
                         <time dateTime={post.date}>{formatDate(post.date)}</time>
                     </div>
                 </div>

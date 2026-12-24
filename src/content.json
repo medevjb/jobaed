@@ -95,7 +95,7 @@
     },
     "meta": {
       "title": "Jobaed Bhuiyan | Full-Stack Laravel Developer in Dhaka",
-      "description": "Jobaed Bhuiyan is a senior backend engineer in Dhaka building Laravel APIs, React applications and real-time systems. Browse projects, articles and his résumé.",
+      "description": "Explore the portfolio of Jobaed Bhuiyan, a senior backend engineer in Dhaka, Bangladesh. See Laravel projects, engineering articles and his résumé.",
       "copyright_name": "Jobaed Bhuiyan"
     }
   },
@@ -358,13 +358,10 @@
     }
   ],
   "heroSettings": {
-    "greeting": "Hello,",
-    "im": "I'm",
-    "name": "Jobaed",
     "role_highlight": "Full-Stack Laravel",
     "amp": "",
     "role_secondary": "Developer",
-    "intro": "I’m a senior backend engineer in Dhaka. I build Laravel APIs and React interfaces for products ranging from live auctions to neighbourhood help networks.",
+    "intro": "I’m a senior backend engineer in Dhaka, Bangladesh. I build Laravel APIs and React interfaces for products ranging from live auctions to neighbourhood help networks.",
     "cta_primary_label": "View Projects",
     "cta_primary_href": "#projects",
     "cta_primary_icon": "fas fa-project-diagram",

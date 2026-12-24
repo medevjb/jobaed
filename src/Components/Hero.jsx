@@ -1,11 +1,9 @@
-import useReveal from '../hooks/useReveal';
 import Counter from './Counter';
 
-export default function Hero({ settings }) {
-    const [ref, visible] = useReveal();
+export default function Hero({ settings, name }) {
 
     return (
-        <section id="home" ref={ref} className={`hero fade-in-up ${visible ? 'visible' : ''}`}>
+        <section id="home" className="hero">
             <div className="hero-bg-shapes">
                 <div className="shape shape-1"></div>
                 <div className="shape shape-2"></div>
@@ -15,8 +13,8 @@ export default function Hero({ settings }) {
             <div className="container">
                 <div className="hero-content">
                     <h1>
-                        {settings.greeting} <span className="slim-font">{settings.im}</span> {settings.name}<br />
-                        <span className="paint-font">{settings.role_highlight}</span><br />
+                        {name}{' '}<br />
+                        <span className="paint-font">{settings.role_highlight}</span>{' '}<br />
                         {settings.role_secondary}
                     </h1>
                     <p>{settings.intro}</p>
@@ -48,7 +46,10 @@ export default function Hero({ settings }) {
                         <img
                             className="hero-portrait"
                             src={settings.portrait_image}
-                            alt={settings.name}
+                            alt={name}
+                            width="408"
+                            height="612"
+                            fetchPriority="high"
                             style={{ width: '100%', height: 'auto', display: 'block' }}
                         />
                     </div>

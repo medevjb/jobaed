@@ -59,7 +59,7 @@ export default function Home({
     return (
         <MainLayout {...{navLinks, socialLinks, siteSettings, skills}}>
 
-            <Hero settings={heroSettings} />
+            <Hero settings={heroSettings} name={siteSettings.meta.copyright_name} />
 
             <LogoMarquee
                 className="logo-running-section"

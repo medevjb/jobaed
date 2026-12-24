@@ -9,17 +9,20 @@ const author = {
     '@type': 'Person', '@id': origin + '/#person', name: content.siteSettings.meta.copyright_name,
     url: origin + '/', jobTitle: 'Senior Backend Engineer',
     image: origin + content.heroSettings.portrait_image,
+    description: content.heroSettings.intro,
+    homeLocation: { '@type': 'City', name: 'Dhaka', containedInPlace: { '@type': 'Country', name: 'Bangladesh' } },
+    knowsAbout: ['Laravel', 'PHP', 'MySQL', 'React', 'API design', 'Real-time applications'],
     sameAs: content.socialLinks.map(link => link.url).filter(url => url.startsWith('https://')),
 };
-const site = { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: author.name };
+const site = { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: author.name, publisher: { '@id': author['@id'] } };
 for (const { path, markup, title, description, post } of rendered) {
     const url = origin + path;
     const image = post ? origin + post.image : author.image;
     const page = {
         '@type': post ? 'BlogPosting' : path === '/' ? 'ProfilePage' : 'Blog',
-        url, name: title, description, isPartOf: { '@id': site['@id'] },
+        url, name: title, description, inLanguage: 'en', isPartOf: { '@id': site['@id'] },
         ...(post ? { headline: post.title, image, datePublished: post.date, author, mainEntityOfPage: url }
-            : path === '/' ? { mainEntity: author } : { author, blogPost: rendered.filter(item => item.post).map(item => ({
+            : path === '/' ? { mainEntity: author, primaryImageOfPage: { '@type': 'ImageObject', url: author.image } } : { author, blogPost: rendered.filter(item => item.post).map(item => ({
                 '@type': 'BlogPosting', headline: item.post.title, url: origin + item.path,
             })) }),
     };
@@ -34,6 +37,7 @@ for (const { path, markup, title, description, post } of rendered) {
     });
     const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
     const head = `<title>${escape(title)}</title>
+    <meta name="author" content="${escape(author.name)}">
     <meta name="description" content="${escape(description)}">
     <link rel="canonical" href="${url}">
     <meta property="og:type" content="${post ? 'article' : 'website'}">

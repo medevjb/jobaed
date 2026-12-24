@@ -50,6 +50,12 @@ function ProjectImage({ project }) {
     return (
         <img
             ref={imgRef}
+            loading="lazy"
+            decoding="async"
+            onLoad={event => {
+                const image = event.currentTarget;
+                image.closest('.project-screenshot')?.style.setProperty('--preview', `url("${image.currentSrc}")`);
+            }}
             src={project.image}
             alt={project.title}
             className={`project-img ${scrollable ? 'project-img-scroll' : ''}`}
@@ -74,7 +80,7 @@ export default function Projects({ projects, settings }) {
                         <div className={`project-card-horizontal ${index % 2 === 1 ? 'reverse' : ''}`} key={project.id}>
                             <div className="project-image-wrapper">
                                 {project.image ? (
-                                    <div className="project-screenshot" style={{ '--preview': `url("${project.image}")` }}>
+                                    <div className="project-screenshot">
                                         <div><ProjectImage project={project} /></div>
                                     </div>
                                 ) : (
