@@ -19,10 +19,10 @@ for (const { path, markup, title, description, post } of rendered) {
     const url = origin + path;
     const image = post ? origin + post.image : author.image;
     const page = {
-        '@type': post ? 'BlogPosting' : path === '/' ? 'ProfilePage' : 'Blog',
+        '@type': post?.reading ? 'Article' : post ? 'BlogPosting' : path === '/' ? 'ProfilePage' : 'Blog',
         url, name: title, description, inLanguage: 'en', isPartOf: { '@id': site['@id'] },
         ...(post ? { headline: post.title, image, datePublished: post.date, author, mainEntityOfPage: url }
-            : path === '/' ? { mainEntity: author, primaryImageOfPage: { '@type': 'ImageObject', url: author.image } } : { author, blogPost: rendered.filter(item => item.post).map(item => ({
+            : path === '/' ? { mainEntity: author, primaryImageOfPage: { '@type': 'ImageObject', url: author.image } } : { author, blogPost: rendered.filter(item => item.post && !item.post.reading).map(item => ({
                 '@type': 'BlogPosting', headline: item.post.title, url: origin + item.path,
             })) }),
     };
@@ -31,7 +31,7 @@ for (const { path, markup, title, description, post } of rendered) {
         '@type': 'BreadcrumbList',
         itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
-            { '@type': 'ListItem', position: 2, name: 'Blog', item: origin + '/blog/' },
+            { '@type': 'ListItem', position: 2, name: post.reading ? 'Projects' : 'Blog', item: origin + (post.reading ? '/#projects' : '/blog/') },
             { '@type': 'ListItem', position: 3, name: post.title, item: url },
         ],
     });
@@ -63,7 +63,7 @@ ${urls}
 </urlset>
 `);
 
-const feedItems = rendered.filter(item => item.post).map(({ post, path }) => `
+const feedItems = rendered.filter(item => item.post && !item.post.reading).map(({ post, path }) => `
     <item>
         <title>${escape(post.title)}</title>
         <link>${origin}${path}</link>

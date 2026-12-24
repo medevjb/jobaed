@@ -1,3 +1,4 @@
+import { studies } from '../studies';
 import { useEffect, useRef } from 'react';
 import useReveal from '../hooks/useReveal';
 
@@ -105,6 +106,11 @@ export default function Projects({ projects, settings }) {
                                     ))}
                                 </div>
                                 <div className="project-destinations">
+                                    {studies.filter(study => study.id === project.id).map(study => (
+                                        <a key={study.path} href={study.path} aria-label={project.title + ' case study'}>
+                                            Case study <i className="fas fa-arrow-right" />
+                                        </a>
+                                    ))}
                                     {project.links.map(({ label, url }) => (
                                         <a key={url} href={url} target="_blank" rel="noopener noreferrer"
                                             aria-label={`${project.title} — ${label}`}>

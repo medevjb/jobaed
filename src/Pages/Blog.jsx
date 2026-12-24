@@ -112,7 +112,7 @@ function Article({ post }) {
     return <>
         <article className="article">
             <nav className="article-crumbs" aria-label="Breadcrumb">
-                <a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>{post.topic}</span>
+                <a href="/">Home</a> / {post.reading ? <a href="/#projects">Projects</a> : <a href="/blog/">Blog</a>} / <span>{post.topic}</span>
             </nav>
             <header className="article-hero">
                 <div>
@@ -122,7 +122,7 @@ function Article({ post }) {
                         <time dateTime={post.date}>{formatDate(post.date)}</time>
                     </div>
                 </div>
-                <img src={post.image} alt={post.alt} width="1672" height="941" fetchPriority="high" />
+                <img style={post.reading ? {objectFit: 'cover', objectPosition: 'top', aspectRatio: '16/9', height: 'auto'} : undefined} src={post.image} alt={post.alt} width="1672" height="941" fetchPriority="high" />
             </header>
             <div className="article-layout">
                 <nav className="article-index" aria-label="On this page">
