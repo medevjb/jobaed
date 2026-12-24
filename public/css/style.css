@@ -2474,12 +2474,68 @@ ul {
 .post-body p { font-size: .95rem; margin-bottom: 1.5rem; }
 .post-meta { margin-top: auto; font-size: .86rem; font-weight: 600; }
 .post-meta time, .byline { color: #a8b8d1; }
-.article { max-width: 760px; margin: 0 auto 5rem; }
-.article h1 { margin: 1rem 0; font-size: clamp(2.1rem, 4vw, 3.4rem); }
-.article h2 { margin-top: 2.5rem; font: 700 1.65rem/1.25 var(--font-heading); }
+.article { margin-bottom: 4rem; border-bottom: 1px solid var(--border); }
+.article-crumbs, .byline, .article-actions, .article-references {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+}
+.article-crumbs { color: #a8b8d1; font-size: .92rem; gap: .65rem; }
+.article-hero {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding-block: 2rem 3.25rem;
+    border-bottom: 1px solid var(--border);
+}
+.article h1 { font-size: clamp(2.2rem, 3.7vw, 3.75rem); text-wrap: balance; }
+.article img { border-radius: 1.4rem; border: 1px solid #324664; }
+.byline { margin-top: 1.5rem; font-size: .95rem; }
+.byline time { border-left: 1px solid #455677; padding-left: 1.25rem; }
+.article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 48rem) minmax(15rem, 21rem);
+    justify-content: space-between;
+    gap: clamp(2rem, 6vw, 7rem);
+    padding-block: 3.25rem;
+    align-items: start;
+}
+.article-index {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 7rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid #365b87;
+}
+.article-index ol { padding-left: 1.25rem; }
+.article-index li { margin-top: .9rem; padding-left: .4rem; color: #64dacc; line-height: 1.5; }
+.article-index a { color: #bac4d6; }
+.article-copy { grid-area: 1 / 1; min-width: 0; }
+.article-copy section { scroll-margin-top: 7rem; }
+.article h2 { margin-top: 2.5rem; font: 700 1.65rem/1.3 var(--font-heading); }
 .article p { margin-top: 1.25rem; font-size: 1.08rem; color: #c8d3e6; }
-.article img { margin: 2rem 0; border-radius: 1.4rem; }
-.article a:hover { text-decoration: underline; }
+.article-copy > p:first-child { margin: 0; font-size: 1.2rem; color: #edf3ff; }
+.article-references h2 { width: 100%; font-size: 1.25rem; }
+.article-actions { margin-top: 2.25rem; }
+.article-actions .btn { color: white; padding: .85rem 1.5rem; }
+.article a:not(.btn):hover { color: white; text-decoration: underline; }
+@media (max-width: 900px) {
+    .article-hero, .article-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 1.75rem; }
+    .article-index, .article-copy { grid-area: auto; position: static; }
+    .article-index { padding-left: 1rem; font-size: .94rem; }
+    .article-index li { margin-top: .5rem; }
+    .article h1 { font-size: clamp(1.95rem, 7.5vw, 3rem); text-wrap: pretty; }
+    .article h2 { font-size: 1.45rem; margin-top: 2rem; }
+    .article-copy > p:first-child { font-size: 1.08rem; }
+    .byline { margin-top: 1rem; gap: .7rem; font-size: .87rem; }
+    .byline time { padding-left: .7rem; }
+    .article-actions { gap: 1rem; font-size: .92rem; }
+    .article-actions .btn { padding-inline: 1rem; font-size: .92rem; }
+    .article { margin-bottom: 2rem; }
+}
 .article pre { margin-top: 1.25rem; padding: 1.25rem; background: #121e33; border-radius: .7rem; overflow-x: auto; color: #c4ecff; font: .88rem/1.7 'Fira Code', monospace; }
 @media (max-width: 1000px) {
     .post-list { grid-template-columns: repeat(2, minmax(0,1fr)); }

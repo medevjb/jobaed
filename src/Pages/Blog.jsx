@@ -106,22 +106,53 @@ function BlogIndex({ number }) {
 }
 
 function Article({ post }) {
+    const sections = post.sections.map(([title, first, second, code], index) => ({
+        id: `section-${index + 1}`, title, first, second, code,
+    }));
     return <>
         <article className="article">
-            <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
-            <h1>{post.title}</h1>
-            <div className="byline"><a href="/#about">Jobaed Bhuiyan</a> · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.topic}</div>
-            <img src={post.image} alt={post.alt} width="1672" height="941" fetchPriority="high" />
-            <p>{post.intro}</p>
-            {post.sections.map(([heading, first, second, code]) => <section key={heading}>
-                <h2>{heading}</h2>
-                <p>{first}</p><p>{second}</p>
-                {code && <pre tabIndex={0}><code>{code}</code></pre>}
-            </section>)}
-            {post.references && <p>Further reading · {post.references.map(([name, url]) => <a key={url} href={url}>{name} ↗ </a>)}</p>}
-            <p><a href="/#projects">Explore my projects</a> · <a href="/#contact">Discuss a project</a></p>
+            <nav className="article-crumbs" aria-label="Breadcrumb">
+                <a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>{post.topic}</span>
+            </nav>
+            <header className="article-hero">
+                <div>
+                    <h1>{post.title}</h1>
+                    <div className="byline">
+                        <a href="/#about">Jobaed Bhuiyan</a>
+                        <time dateTime={post.date}>{formatDate(post.date)}</time>
+                    </div>
+                </div>
+                <img src={post.image} alt={post.alt} width="1672" height="941" fetchPriority="high" />
+            </header>
+            <div className="article-layout">
+                <nav className="article-index" aria-label="On this page">
+                    <strong>On this page</strong>
+                    <ol>{sections.map(section => <li key={section.id}>
+                        <a href={`#${section.id}`}>{section.title}</a>
+                    </li>)}</ol>
+                </nav>
+                <div className="article-copy">
+                    <p>{post.intro}</p>
+                    {sections.map(({ id, title, first, second, code }) => <section id={id} key={id}>
+                        <h2>{title}</h2>
+                        <p>{first}</p><p>{second}</p>
+                        {code && <pre tabIndex={0}><code>{code}</code></pre>}
+                    </section>)}
+                    {post.references && <div className="article-references">
+                        <h2>Further reading</h2>
+                        {post.references.map(([name, url]) => <a key={url} href={url}>{name} ↗</a>)}
+                    </div>}
+                    <div className="article-actions">
+                        <a className="btn btn-primary" href="/#contact">Discuss a project</a>
+                        <a href="/#projects">View projects →</a>
+                    </div>
+                </div>
+            </div>
         </article>
-        <div className="writing-heading"><h2>More articles</h2><a href="/blog/">All articles →</a></div>
+        <div className="writing-heading">
+            <h2 className="section-title">More <span className="gradient-text">articles</span></h2>
+            <a href="/blog/">All articles →</a>
+        </div>
         <PostList items={posts.filter(item => item !== post).slice(0, 3)} />
     </>;
 }
