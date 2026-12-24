@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { pages } from '../pages';
 import MainLayout from '../Layouts/MainLayout';
 import content from '../content.json';
-import { posts } from '../posts';
+import { posts, pageSize, blogPath } from '../posts';
 
-const topics = ['All', 'Laravel', 'Next.js', 'AI', 'MySQL', 'API design'];
+const topics = ['All', 'Laravel', 'Next.js', 'AI', 'MySQL', 'API design', 'Queues'];
 const formatDate = date => new Date(date).toLocaleDateString('en-US', {
     month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 });
@@ -34,7 +35,38 @@ export function BlogPreview() {
     </section>;
 }
 
-function BlogIndex() {
+function Pagination({ current, total, onPage }) {
+    if (total < 2) return null;
+    function control(number, label, rel) {
+        const active = current === number;
+        const props = {
+            'aria-label': rel ? (rel === 'prev' ? 'Previous page' : 'Next page') : 'Page ' + number,
+            'aria-current': active ? 'page' : undefined,
+            children: label,
+        };
+        if (number < 1 || number > total) return <span aria-disabled="true">{label}</span>;
+        if (onPage) return <button {...props} onClick={() => onPage(number)} />;
+        return <a {...props} rel={rel} href={blogPath(number)} />;
+    }
+    return <nav className="post-pages" aria-label="Article pages">
+        {control(current - 1, '← Prev', 'prev')}
+        {Array.from({ length: total }, (_, i) => <div key={i}>{control(i + 1, i + 1)}</div>)}
+        {control(current + 1, 'Next →', 'next')}
+    </nav>;
+}
+
+function BlogIndex({ number }) {
+    const [current, setCurrent] = useState(number);
+    function firstPage() {
+        if (location.pathname !== '/blog/') {
+            const index = pages.find(page => page.path === '/blog/');
+            history.replaceState(null, '', index.path);
+            document.title = index.title;
+            const canonical = document.querySelector('link[rel="canonical"]');
+            if (canonical) canonical.href = index.path;
+        }
+        setCurrent(1);
+    }
     const [query, setQuery] = useState('');
     const [topic, setTopic] = useState('All');
     const terms = query.toLowerCase().trim().split(/\s+/);
@@ -42,7 +74,13 @@ function BlogIndex() {
         const text = [post.title, post.topic, post.description, post.intro, ...post.sections.flat()].join(' ').toLowerCase();
         return (topic === 'All' || post.topic.split(' · ').includes(topic)) && terms.every(term => term === 'ai' ? /\bai\b/.test(text) : text.includes(term));
     });
-    const reset = () => { setQuery(''); setTopic('All'); };
+    const reset = () => { firstPage(); setQuery(''); setTopic('All'); };
+    const start = (current - 1) * pageSize;
+    const filtered = query.trim() || topic !== 'All';
+    function changeFilteredPage(next) {
+        setCurrent(next);
+        document.getElementById('results').focus();
+    }
     return <>
         <div className="blog-intro">
             <span className="section-subtitle-badge">Jobaed Bhuiyan / Blog</span>
@@ -50,18 +88,20 @@ function BlogIndex() {
             <p>Practical lessons from building Laravel APIs, real-time apps and MySQL-backed products.</p>
             <label className="post-search">
                 <i className="fas fa-search" aria-hidden="true" />
-                <input type="search" aria-label="Search articles" placeholder="Search articles, tools or code…" value={query} onChange={event => setQuery(event.target.value)} />
+                <input type="search" aria-label="Search articles" placeholder="Search articles, tools or code…" value={query} onChange={event => { firstPage(); setQuery(event.target.value); }} />
             </label>
             <div className="post-filters" role="group" aria-label="Filter by topic">
-                {topics.map(name => <button key={name} aria-pressed={name === topic} onClick={() => setTopic(name)}>{name}</button>)}
+                {topics.map(name => <button key={name} aria-pressed={name === topic} onClick={() => { firstPage(); setTopic(name); }}>{name}</button>)}
             </div>
         </div>
         <div className="writing-heading">
-            <span role="status">{items.length} {items.length === 1 ? 'article' : 'articles'}</span>
+            <span role="status" id="results" tabIndex={-1}>{items.length > pageSize && `${start + 1}–${Math.min(start + pageSize, items.length)} of `}{items.length} {items.length === 1 ? 'article' : 'articles'}</span>
             <a href="/feed.xml"><i className="fas fa-rss" aria-hidden="true" /> RSS feed</a>
         </div>
-        {items.length ? <PostList items={items} heading="h2" eager /> :
+        {items.length ? <PostList items={items.slice(start, start + pageSize)} heading="h2" eager /> :
             <div className="post-empty"><p>No articles match this search and topic.</p><button onClick={reset}>Show all articles</button></div>}
+        <Pagination current={current} total={Math.ceil(items.length / pageSize)}
+            onPage={filtered ? changeFilteredPage : undefined} />
     </>;
 }
 
@@ -86,10 +126,10 @@ function Article({ post }) {
     </>;
 }
 
-export default function Blog({ post }) {
+export default function Blog({ post, number }) {
     return <MainLayout {...content} blog>
         <div className="blog-page" id="top">
-            <div className="container writing">{post ? <Article post={post} /> : <BlogIndex />}</div>
+            <div className="container writing">{post ? <Article post={post} /> : <BlogIndex number={number} />}</div>
         </div>
     </MainLayout>;
 }

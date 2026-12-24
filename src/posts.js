@@ -72,6 +72,122 @@ return <LivePrice initial={await response.json()} />`],
         references: [['Laravel broadcasting', 'https://laravel.com/docs/13.x/broadcasting'], ['Fetching data in Next.js', 'https://nextjs.org/docs/app/getting-started/fetching-data']],
     },
     {
+        slug: 'laravel-queue-emails',
+        title: 'Why a Laravel queue sends a booking email too early',
+        topic: 'Laravel · Queues',
+        date: '2026-12-24',
+        alt: 'Envelopes moving towards a tray on a timed conveyor',
+        description: 'Trace a missing booking in a fast queue worker and learn when to dispatch email jobs after a Laravel database transaction commits.',
+        intro: 'A booking appears in the dashboard, yet the email worker reports that the booking does not exist. You replay the job and it succeeds. Before increasing the retry count, compare the time the job was picked up with the time the booking transaction committed.',
+        sections: [
+            ['Follow two database connections',
+             'The HTTP request starts a transaction and inserts booking 81. It pushes a job to Redis, then writes the availability record. Meanwhile, a queue worker using another database connection picks up the job. Under normal transaction isolation, it cannot see the uncommitted booking.',
+             'If the last write fails and the request rolls back, the worker has an even bigger problem. Booking 81 may never exist. A fixed delay makes the failure harder to reproduce without removing the race.'],
+            ['Dispatch at the commit boundary',
+             'With an asynchronous queue and a job using Laravel’s Queueable trait, mark this specific dispatch for delivery after commit. Pass the ID so the worker can load the current booking when it starts.',
+             'For a connection where every queued action should wait, consider the after_commit setting. Review the other jobs sharing that connection before changing their timing.',
+             `DB::transaction(function () use ($data) {
+    $booking = Booking::create($data);
+    ReserveSlot::forBooking($booking);
+
+    SendConfirmation::dispatch($booking->id)
+        ->afterCommit();
+});`],
+            ['Test rollback separately from delivery',
+             'In an integration test, force a failure after dispatch but before commit. Confirm that the queue receives no job. Then let the transaction commit and check that a separate worker can read the record. An outer transaction around the entire test can hide the real commit boundary.',
+             'After-commit dispatch still leaves a gap if the process dies between committing and publishing. For a delivery requirement that cannot tolerate that gap, write an outbox entry in the booking transaction and have a worker publish pending entries with a stable delivery key.'],
+        ],
+        references: [['Laravel queues and transactions', 'https://laravel.com/docs/13.x/queues#jobs-and-database-transactions']],
+    },
+    {
+        slug: 'stripe-webhook-retries',
+        title: 'Handling Stripe webhook retries in a Laravel order API',
+        topic: 'API design · Laravel',
+        date: '2026-12-24',
+        alt: 'A delivery truck carrying one parcel between two servers',
+        description: 'Separate event delivery from order fulfilment so a repeated Stripe notification cannot create a second shipment.',
+        intro: 'A warehouse receives two shipping requests for the same order. There is one payment and one customer. The webhook log shows two deliveries, four minutes apart. Which identifier should the order service use to decide whether another parcel should leave?',
+        sections: [
+            ['Record the delivery first',
+             'Use the official Stripe library to verify the incoming event against the original request body. For accepted events, store the provider event ID in a table with a unique constraint. Keep the work status beside it so an interrupted job can be resumed.',
+             'Return success after durable acceptance. If the write fails, the handler has no record to recover from. A background worker can process pending rows without keeping the HTTP request open.'],
+            ['Give fulfilment its own key',
+             'A delivery ID answers whether this event arrived before. A business key answers whether this order already has a shipment. For a store shipping one parcel per order, enforce uniqueness on order_id in the shipments table. For split deliveries use a fulfilment group instead.',
+             'These are two separate constraints in this single-store example. Each migration assumes the referenced columns already exist.',
+             `Schema::table('stripe_events', function (Blueprint $table) {
+    $table->unique('event_id');
+});
+
+Schema::table('shipments', function (Blueprint $table) {
+    $table->unique('order_id');
+});`],
+            ['Rehearse a lost response',
+             'Deliver the same test event twice. Then deliver two distinct test events that describe the same completed payment. Both scenarios should leave a single shipment. Also reverse the event order and check that an older update cannot reopen an already fulfilled order.',
+             'A unique database row cannot prevent a carrier from printing two labels. If the carrier accepts an idempotency key, reuse the shipment ID across attempts. Otherwise reconcile an uncertain outcome with the carrier before trying again.'],
+        ],
+        references: [['Stripe webhook delivery and duplicates', 'https://docs.stripe.com/webhooks']],
+    },
+    {
+        slug: 'eloquent-n-plus-one',
+        title: 'Fixing N+1 queries in a Laravel marketplace API',
+        topic: 'Laravel · MySQL',
+        date: '2026-12-24',
+        alt: 'A mechanical arm retrieving a batch of folders from a file cabinet',
+        description: 'Use Eloquent eager loading and withCount to show seller names and review totals without querying each listing separately.',
+        intro: 'A product card shows a title, a seller name and a review count. That looks like three fields. In a loop over 30 listings, a careless implementation can run 61 queries before it has even formatted the response.',
+        sections: [
+            ['Count the work inside the loop',
+             'Start with one query for 30 products. Reading an unloaded seller relationship on each product can add 30 queries. Calling reviews()->count() for each product adds another 30. The controller can look efficient while the API resource quietly does most of the work.',
+             'Compare requests for one, ten and thirty products in a development environment. Look for repeated SQL statements where only the bound product or seller ID changes. That pattern is more informative than a single slow request.'],
+            ['Load exactly what the card displays',
+             'Fetch sellers in a batch and ask the database for a review count. Keep the foreign key on the product and the primary key on the seller so Eloquent can match the rows.',
+             'The resource can now read seller.name and reviews_count. Calling the relationship method to count reviews again would undo part of the fix.',
+             `$products = Product::query()
+    ->select(['id', 'title', 'seller_id'])
+    ->with('seller:id,name')
+    ->withCount('reviews')
+    ->orderByDesc('id')
+    ->limit(30)
+    ->get();`],
+            ['Measure the whole response',
+             'In this simplified example, the product query includes a review-count subquery and a second query loads sellers. Count queries after serializing the response. A nested resource or an accessor can still trigger lazy loading.',
+             'Check the execution plan for the review count as well. An index on reviews.product_id is a sensible starting point for this query. Fewer round trips are useful, but the database still has to locate the matching reviews.'],
+        ],
+        references: [['Eloquent eager loading', 'https://laravel.com/docs/13.x/eloquent-relationships#eager-loading']],
+    },
+    {
+        slug: 'mysql-nearby-search',
+        title: 'Finding nearby requests with MySQL and Laravel',
+        topic: 'MySQL · API design',
+        date: '2026-12-24',
+        alt: 'A location pin above a neighbourhood with concentric distance rings',
+        description: 'Build a neighbourhood search in metres with ST_Distance_Sphere, stable ordering and a response that keeps exact home coordinates private.',
+        intro: 'A neighbour needs help carrying a bookshelf. Someone 400 metres away can help, even though the two homes sit on opposite sides of a district boundary. A district filter misses that match. A small radius around the volunteer gives a better starting point.',
+        sections: [
+            ['Choose one coordinate convention',
+             'Suppose the table stores longitude and latitude in separate decimal columns. For the SRID 0 points below, MySQL interprets the first coordinate as longitude and the second as latitude. ST_Distance_Sphere returns a distance in metres. Keep that unit consistent across the API and the query.',
+             'This example expects validated coordinates and a bounded radius. The help_requests table contains open and closed requests, and the response needs only a short summary.',
+             `$nearby = DB::table('help_requests')
+    ->select('id', 'title')
+    ->selectRaw(
+        'ST_Distance_Sphere(POINT(longitude, latitude),
+                            POINT(?, ?)) AS metres',
+        [$longitude, $latitude]
+    )
+    ->where('status', 'open')
+    ->having('metres', '<=', $radiusMetres)
+    ->orderBy('metres')->orderBy('id')
+    ->limit(20)->get();`],
+            ['Check the edges of the circle',
+             'Create records just inside and outside the selected radius, plus two at exactly the same point. Verify the distance ordering and the ID tie-breaker. Include one closed request at the centre to catch a missing status condition.',
+             'For a larger table, narrow the candidate set with an indexed bounding region before doing spherical distance calculations. The corners of a rectangle can be outside the circle, so keep the final distance check.'],
+            ['Show enough detail to choose a request',
+             'The query result is internal. Map metres to a coarse label such as “within 1 km” before returning it, and omit the original coordinates. Nearby users can choose an appropriate task without seeing an exact home address.',
+             'A distance label is still a location clue. Restrict visibility to eligible users and share precise meeting details only after both participants agree. For walking estimates, remember that a river or a railway can make a short straight-line distance a long trip.'],
+        ],
+        references: [['MySQL spatial distance functions', 'https://dev.mysql.com/doc/refman/8.4/en/spatial-convenience-functions.html']],
+    },
+    {
         slug: 'laravel-live-auction-bids',
         alt: 'Two bidding paddles above a single auction lot',
         title: 'Two bids, one winner: handling concurrent bids in Laravel',
@@ -166,3 +282,6 @@ LIMIT 20;`],
         ],
     },
 ].map(post => ({ ...post, image: `/images/blog/${post.slug}.jpg`, path: `/blog/${post.slug}/` }));
+
+export const pageSize = 6;
+export const blogPath = number => number === 1 ? '/blog/' : `/blog/page/${number}/`;

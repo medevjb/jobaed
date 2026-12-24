@@ -2493,3 +2493,27 @@ ul {
     .post-filters button { padding: .65rem .95rem; }
     .writing { padding-bottom: 2.5rem; }
 }
+
+.post-pages { display: flex; align-items: center; justify-content: center; gap: clamp(.35rem, 1vw, .75rem); margin-top: 3rem; }
+.post-pages :is(a, button, span) {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 44px;
+    padding-inline: .7rem;
+    font: 600 .94rem var(--font-heading);
+    border: 1px solid #354764;
+    border-radius: 2rem;
+    color: #dfeaff;
+    background: var(--bg-secondary);
+}
+.post-pages button { cursor: pointer; }
+.post-pages :is(a, button):hover { border-color: #64dacc; color: #64dacc; }
+.post-pages [aria-current="page"] {
+    background: linear-gradient(120deg, #89bbff, #64dacc);
+    color: #081428;
+    border-color: transparent;
+    box-shadow: 0 4px 24px #398bd333;
+}
+.post-pages span { opacity: .48; }
+#results { scroll-margin-top: 7rem; }
