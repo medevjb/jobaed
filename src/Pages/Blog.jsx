@@ -1,14 +1,24 @@
+import { useState } from 'react';
 import MainLayout from '../Layouts/MainLayout';
 import content from '../content.json';
 import { posts } from '../posts';
 
-function PostList({ items }) {
+const topics = ['All', 'Laravel', 'Next.js', 'AI', 'MySQL', 'API design'];
+const formatDate = date => new Date(date).toLocaleDateString('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+
+function PostList({ items, heading: Heading = 'h3', eager = false }) {
     return <ul className="post-list">
-        {items.map(post => <li key={post.slug}>
+        {items.map((post, i) => <li key={post.slug}>
             <a href={post.path}>
-                <span className="post-topic">{post.topic}</span>
-                <h3>{post.title} <span aria-hidden="true">↗</span></h3>
-                <p>{post.description}</p>
+                <img src={post.image} alt="" width="1672" height="941" loading={eager && i < 3 ? 'eager' : 'lazy'} />
+                <div className="post-body">
+                    <span className="post-topic">{post.topic}</span>
+                    <Heading>{post.title}</Heading>
+                    <p>{post.description}</p>
+                    <div className="post-meta"><time dateTime={post.date}>{formatDate(post.date)}</time><span>Read article ↗</span></div>
+                </div>
             </a>
         </li>)}
     </ul>;
@@ -16,35 +26,70 @@ function PostList({ items }) {
 
 export function BlogPreview() {
     return <section className="container writing" aria-labelledby="writing-heading">
-        <h2 className="section-title" id="writing-heading">From the <a href="/blog/">blog</a></h2>
+        <div className="writing-heading">
+            <h2 className="section-title" id="writing-heading">Latest <span className="gradient-text">articles</span></h2>
+            <a href="/blog/">All articles →</a>
+        </div>
         <PostList items={posts.slice(0, 3)} />
     </section>;
 }
 
+function BlogIndex() {
+    const [query, setQuery] = useState('');
+    const [topic, setTopic] = useState('All');
+    const terms = query.toLowerCase().trim().split(/\s+/);
+    const items = posts.filter(post => {
+        const text = [post.title, post.topic, post.description, post.intro, ...post.sections.flat()].join(' ').toLowerCase();
+        return (topic === 'All' || post.topic.split(' · ').includes(topic)) && terms.every(term => term === 'ai' ? /\bai\b/.test(text) : text.includes(term));
+    });
+    const reset = () => { setQuery(''); setTopic('All'); };
+    return <>
+        <div className="blog-intro">
+            <span className="section-subtitle-badge">Jobaed Bhuiyan / Blog</span>
+            <h1>Engineering <span className="gradient-text">notes</span></h1>
+            <p>Practical lessons from building Laravel APIs, real-time apps and MySQL-backed products.</p>
+            <label className="post-search">
+                <i className="fas fa-search" aria-hidden="true" />
+                <input type="search" aria-label="Search articles" placeholder="Search articles, tools or code…" value={query} onChange={event => setQuery(event.target.value)} />
+            </label>
+            <div className="post-filters" role="group" aria-label="Filter by topic">
+                {topics.map(name => <button key={name} aria-pressed={name === topic} onClick={() => setTopic(name)}>{name}</button>)}
+            </div>
+        </div>
+        <div className="writing-heading">
+            <span role="status">{items.length} {items.length === 1 ? 'article' : 'articles'}</span>
+            <a href="/feed.xml"><i className="fas fa-rss" aria-hidden="true" /> RSS feed</a>
+        </div>
+        {items.length ? <PostList items={items} heading="h2" eager /> :
+            <div className="post-empty"><p>No articles match this search and topic.</p><button onClick={reset}>Show all articles</button></div>}
+    </>;
+}
+
+function Article({ post }) {
+    return <>
+        <article className="article">
+            <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+            <h1>{post.title}</h1>
+            <div className="byline"><a href="/#about">Jobaed Bhuiyan</a> · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.topic}</div>
+            <img src={post.image} alt={post.alt} width="1672" height="941" fetchPriority="high" />
+            <p>{post.intro}</p>
+            {post.sections.map(([heading, first, second, code]) => <section key={heading}>
+                <h2>{heading}</h2>
+                <p>{first}</p><p>{second}</p>
+                {code && <pre tabIndex={0}><code>{code}</code></pre>}
+            </section>)}
+            {post.references && <p>Further reading · {post.references.map(([name, url]) => <a key={url} href={url}>{name} ↗ </a>)}</p>}
+            <p><a href="/#projects">Explore my projects</a> · <a href="/#contact">Discuss a project</a></p>
+        </article>
+        <div className="writing-heading"><h2>More articles</h2><a href="/blog/">All articles →</a></div>
+        <PostList items={posts.filter(item => item !== post).slice(0, 3)} />
+    </>;
+}
+
 export default function Blog({ post }) {
     return <MainLayout {...content} blog>
-        <div className="container writing blog-page" id="top">
-            {post ? <>
-                <article>
-                    <a href="/blog/">← All articles</a>
-                    <h1>{post.title}</h1>
-                    <div className="byline"><a href="/#about">Jobaed Bhuiyan</a> · <time dateTime={post.date}>{post.date}</time> · {post.topic}</div>
-                    <p>{post.intro}</p>
-                    {post.sections.map(([heading, first, second, code]) => <section key={heading}>
-                        <h2>{heading}</h2>
-                        <p>{first}</p><p>{second}</p>
-                        {code && <pre><code>{code}</code></pre>}
-                    </section>)}
-                    <p><a href="/#projects">Explore my projects</a> · <a href="/#contact">Discuss a project</a></p>
-                </article>
-                <h2>More from the blog</h2>
-                <PostList items={posts.filter(item => item !== post)} />
-            </> : <>
-                <span className="post-topic">Jobaed Bhuiyan / Blog</span>
-                <h1>Backend engineering notes</h1>
-                <p>Practical walkthroughs of the decisions behind Laravel APIs, MySQL queries and real-time applications.</p>
-                <PostList items={posts} />
-            </>}
+        <div className="blog-page" id="top">
+            <div className="container writing">{post ? <Article post={post} /> : <BlogIndex />}</div>
         </div>
     </MainLayout>;
 }

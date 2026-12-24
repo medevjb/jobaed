@@ -1,6 +1,79 @@
 export const posts = [
     {
+        slug: 'laravel-ai-code-review',
+        title: 'How to review AI-generated Laravel code before merging',
+        topic: 'Laravel · AI',
+        date: '2026-12-24',
+        alt: 'A developer reviewing a code change through a robotic magnifying glass',
+        description: 'Review an AI-generated Laravel booking change with a failing feature test, a clear cancellation rule and a checklist for database side effects.',
+        intro: 'A coding agent adds a Cancel button to a booking screen. The controller updates the status, the test passes and the diff is short. Then someone asks a question the task never answered. If a customer taps Cancel twice, how many messages should the salon receive?',
+        sections: [
+            ['Write the rule before reading the patch',
+             'For this example, a confirmed booking can be cancelled once. A second request returns the same cancelled state. The slot becomes available once and the salon receives one cancellation notification. A completed appointment cannot be cancelled.',
+             'Give the agent the existing controller, a neighbouring feature test and those rules. Ask for a list of affected files before requesting code. A proposal that changes every booking status or introduces a second notification system deserves a closer look.'],
+            ['Run the same request twice',
+             'A test that checks only the response code misses duplicate work. In a Laravel app that sends a BookingCancelled notification to the salon owner, start with this feature test. Adapt the fixture names and response contract to your application.',
+             'Run it against the original implementation first. If the test already passes, confirm that it exercises the real notification path before using it as evidence for a fix.',
+             `Notification::fake();
+$this->actingAs($booking->customer);
+$url = "/api/bookings/{$booking->id}/cancel";
+
+$this->postJson($url)->assertOk();
+$this->postJson($url)->assertOk();
+
+$this->assertSame('cancelled', $booking->fresh()->status);
+Notification::assertSentToTimes(
+    $booking->salon->owner, BookingCancelled::class, 1
+);`],
+            ['Inspect the write that makes the decision',
+             'Two requests can both read “confirmed” before either writes. Look for a conditional update that includes the current status, or a transaction that locks the row before checking it. The request that changes the record should own the side effects. If a bulk update replaces a model save, check whether the application relied on a model observer.',
+             'The sequential test above will not exercise concurrent requests. Use two database connections for that case. Also force a rollback after the status change and check that the salon gets no cancellation message.'],
+            ['Leave a useful review note',
+             'A good handoff names the rule, the evidence and what remains untested. For example, “The retry test now receives one notification. I still need to check two concurrent cancellations against MySQL.” That tells the next engineer exactly where to start.',
+             'Laravel Boost can supply framework context to a coding agent. The rule about completed appointments still has to come from the product team. Keep that rule in a test so it survives the next change of tools.'],
+        ],
+        references: [['Laravel Boost', 'https://laravel.com/docs/13.x/boost'], ['Testing Laravel notifications', 'https://laravel.com/docs/13.x/notifications#testing']],
+    },
+    {
+        slug: 'nextjs-laravel-reverb',
+        title: 'Keeping Next.js auction prices in sync with Laravel Reverb',
+        topic: 'Next.js · Laravel',
+        date: '2026-12-24',
+        alt: 'An auction gavel connected to two browser windows showing matching price updates',
+        description: 'Combine a Next.js server-rendered price with Laravel Reverb events. Handle delayed messages, reconnects and bids placed while the page loads.',
+        intro: 'One tab shows ৳1,200. A second tab shows ৳1,350. Both say “Live”. The price in the first tab was correct when the server rendered it, but someone placed another bid before the browser finished subscribing. A working WebSocket connection can still leave a stale screen.',
+        sections: [
+            ['Start with a versioned snapshot',
+             'Have the Laravel endpoint return the auction ID, current price in minor units, status and a revision number. Increment the revision in the same transaction that accepts the bid. A closing event also changes the revision, even if the price stays the same.',
+             'In the Next.js App Router, fetch the initial snapshot in a Server Component. Pass the plain data into a Client Component that owns the subscription. This example assumes a public auction endpoint.',
+             `const response = await fetch(
+  process.env.API_URL + '/auctions/' + id,
+  { cache: 'no-store' }
+)
+if (!response.ok) throw new Error('Auction unavailable')
+return <LivePrice initial={await response.json()} />`],
+            ['Close the gap after subscribing',
+             'When Laravel Echo confirms the subscription, fetch the current snapshot again. Apply the same comparison to both HTTP responses and Reverb events. If revision 43 arrives while the second request is still loading, the slower response at revision 42 must not replace it.',
+             'This reducer assumes each event contains a complete public snapshot. With partial updates, a gap in the sequence needs a fresh snapshot instead.',
+             `function applySnapshot(next) {
+  setAuction(current =>
+    next.id === current.id && next.revision > current.revision
+      ? next
+      : current
+  )
+}`],
+            ['Keep the database in charge',
+             'Laravel can dispatch the broadcast after commit using ShouldDispatchAfterCommit. Send only public fields on the auction channel. The browser displays the latest known price, while the bid endpoint checks the current price and closing time again.',
+             'During a disconnect, replace the Live label with Reconnecting. Fetch a fresh snapshot on resubscription and keep the warning visible until it succeeds. Leave the old channel when navigating to another auction.'],
+            ['Reproduce the missed bid',
+             'Pause the first browser between rendering and subscribing. Place a bid from another browser, then let the first one connect. Without placing a third bid, check whether both tabs agree. Repeat while closing the auction at the same price to catch code that compares only amounts.',
+             'For a final check, deliver the same revision twice. The display should stay steady and any price-change animation should run only once.'],
+        ],
+        references: [['Laravel broadcasting', 'https://laravel.com/docs/13.x/broadcasting'], ['Fetching data in Next.js', 'https://nextjs.org/docs/app/getting-started/fetching-data']],
+    },
+    {
         slug: 'laravel-live-auction-bids',
+        alt: 'Two bidding paddles above a single auction lot',
         title: 'Two bids, one winner: handling concurrent bids in Laravel',
         topic: 'Laravel · MySQL',
         date: '2026-12-24',
@@ -38,6 +111,7 @@ export const posts = [
     },
     {
         slug: 'booking-api-retries',
+        alt: 'A single confirmed calendar slot beside two tickets',
         title: 'How to retry a booking request without booking twice',
         topic: 'API design',
         date: '2026-12-24',
@@ -62,6 +136,7 @@ Content-Type: application/json
     },
     {
         slug: 'mysql-cursor-pagination',
+        alt: 'A cursor selecting one record from a database feed',
         title: 'Cursor pagination for a busy MySQL activity feed',
         topic: 'MySQL · Performance',
         date: '2026-12-24',
@@ -90,4 +165,4 @@ LIMIT 20;`],
              'Test with several posts sharing a timestamp, insert another post between requests, and delete the row that supplied the cursor. The remaining older posts should still appear once each. If the feed sorts by a changing popularity score, this approach alone cannot guarantee a stable order.'],
         ],
     },
-].map(post => ({ ...post, path: `/blog/${post.slug}/` }));
+].map(post => ({ ...post, image: `/images/blog/${post.slug}.jpg`, path: `/blog/${post.slug}/` }));
