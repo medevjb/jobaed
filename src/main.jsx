@@ -1,11 +1,13 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
-import content from './content.json';
+import { pages } from './pages';
 
-document.title = content.siteSettings.meta.title;
+const path = location.pathname.replace(/\/?$/, '/');
+const page = pages.find(item => item.path === path);
+document.title = page?.title ?? 'Page not found';
 const root = document.getElementById('root');
 if (root.hasChildNodes()) {
-    hydrateRoot(root, <App />);
+    hydrateRoot(root, <App page={page} />);
 } else {
-    createRoot(root).render(<App />);
+    createRoot(root).render(<App page={page} />);
 }

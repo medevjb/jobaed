@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function Counter({ target }) {
     const ref = useRef(null);
-    const [value, setValue] = useState(0);
+    const [value, setValue] = useState(target);
 
     useEffect(() => {
         const el = ref.current;

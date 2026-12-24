@@ -1,3 +1,4 @@
+import { BlogPreview } from './Blog';
 import MainLayout from '../Layouts/MainLayout';
 import Hero from '../Components/Hero';
 import LogoMarquee from '../Components/LogoMarquee';
@@ -71,6 +72,8 @@ export default function Home({
             <Skills skills={skills} settings={skillsHeaderSettings} />
             <EducationExperience items={timelineItems} />
             <Projects projects={projects} settings={projectsHeaderSettings} />
+
+            <BlogPreview />
 
             <LogoMarquee
                 className="logo-running-section-2"

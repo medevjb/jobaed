@@ -1,16 +1,6 @@
 import useReveal from '../hooks/useReveal';
 import Counter from './Counter';
 
-function MultiLine({ text }) {
-    const lines = text.split('\n');
-    return lines.map((line, i) => (
-        <span key={i}>
-            {i > 0 && <br />}
-            {line}
-        </span>
-    ));
-}
-
 export default function Hero({ settings }) {
     const [ref, visible] = useReveal();
 
@@ -43,58 +33,24 @@ export default function Hero({ settings }) {
                     <div className="hero-stats">
                         <div className="stat-item">
                             <h3><Counter target={Number(settings.stat1_target)} />{settings.stat1_suffix}</h3>
-                            <p><MultiLine text={settings.stat1_label} /></p>
+                            <p>{settings.stat1_label}</p>
                         </div>
                         <div className="stat-item">
                             <h3><Counter target={Number(settings.stat2_target)} />{settings.stat2_suffix}</h3>
-                            <p><MultiLine text={settings.stat2_label} /></p>
+                            <p>{settings.stat2_label}</p>
                         </div>
                     </div>
                 </div>
 
                 <div className="hero-image">
                     <div className="hero-image-wrapper">
-                        <div className="image-bg-glow"></div>
+                        <div className="portrait-halo" aria-hidden="true" />
                         <img
                             className="hero-portrait"
                             src={settings.portrait_image}
                             alt={settings.name}
                             style={{ width: '100%', height: 'auto', display: 'block' }}
                         />
-
-                        {/* Top-Right: Project Shipped Badge */}
-                        <div className="hero-float-card float-top-right">
-                            <div className="float-icon-box icon-orange">
-                                <i className={settings.badge1_icon}></i>
-                            </div>
-                            <div className="float-content">
-                                <div className="float-title-row">
-                                    <span className="float-title">{settings.badge1_title}</span>
-                                    <i className="fas fa-check-circle check-icon"></i>
-                                </div>
-                                <span className="float-subtitle">{settings.badge1_subtitle}</span>
-                            </div>
-                        </div>
-
-                        {/* Bottom-Left: Role & Availability Badge */}
-                        <div className="hero-float-card float-bottom-left">
-                            <div className="float-icon-box icon-laravel">
-                                <i className={settings.badge2_icon}></i>
-                            </div>
-                            <div className="float-content">
-                                <div className="float-title">{settings.badge2_title}</div>
-                                <span className="float-subtitle">{settings.badge2_subtitle}</span>
-                            </div>
-                            <span className="float-badge-status">
-                                <span className="status-dot"></span> {settings.badge2_status}
-                            </span>
-                        </div>
-
-                        {/* Bottom-Right: Team leadership */}
-                        <div className="hero-float-card float-bottom-right">
-                            <div className="float-metric">{settings.badge3_metric}</div>
-                            <span className="float-subtitle">{settings.badge3_subtitle}</span>
-                        </div>
                     </div>
                 </div>
             </div>

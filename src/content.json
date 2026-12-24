@@ -32,6 +32,12 @@
     },
     {
       "id": 5,
+      "label": "Blog",
+      "anchor": "/blog/",
+      "show_in_footer": true
+    },
+    {
+      "id": 6,
       "label": "Contact",
       "anchor": "#contact",
       "show_in_footer": true
@@ -53,6 +59,30 @@
       "url": "https://linkedin.com/in/jobaed",
       "show_in_contact": true,
       "show_in_footer": true
+    },
+    {
+      "id": 2,
+      "platform": "Facebook",
+      "icon": "fab fa-facebook-f",
+      "url": "https://www.facebook.com/jobaed.bhuyian/",
+      "show_in_contact": true,
+      "show_in_footer": true
+    },
+    {
+      "id": 3,
+      "platform": "Instagram",
+      "icon": "fab fa-instagram",
+      "url": "https://www.instagram.com/myself___.___jobaed",
+      "show_in_contact": true,
+      "show_in_footer": true
+    },
+    {
+      "id": 4,
+      "platform": "X",
+      "icon": "fab fa-x-twitter",
+      "url": "https://x.com/devjobaed",
+      "show_in_contact": true,
+      "show_in_footer": true
     }
   ],
   "siteSettings": {
@@ -64,8 +94,8 @@
       "cta_email": "dev.jobaed@gmail.com"
     },
     "meta": {
-      "title": "Jobaed Bhuiyan | Full-Stack Laravel Developer",
-      "description": "Jobaed Bhuiyan is a senior backend engineer in Dhaka building Laravel APIs, React applications and real-time systems. Explore eight projects and download his résumé.",
+      "title": "Jobaed Bhuiyan | Full-Stack Laravel Developer in Dhaka",
+      "description": "Jobaed Bhuiyan is a senior backend engineer in Dhaka building Laravel APIs, React applications and real-time systems. Browse projects, articles and his résumé.",
       "copyright_name": "Jobaed Bhuiyan"
     }
   },
@@ -146,7 +176,7 @@
           "url": "https://nimorai.org/"
         }
       ],
-      "image": null
+      "image": "/images/nimorai.jpg"
     },
     {
       "id": 8,
@@ -166,7 +196,7 @@
           "url": "https://bookrah.com/"
         }
       ],
-      "image": null
+      "image": "/images/bookrah.jpg"
     },
     {
       "id": 3,
@@ -186,7 +216,7 @@
           "url": "https://apps.apple.com/in/app/n4n/id6808991691"
         }
       ],
-      "image": null
+      "image": "/images/n4n.jpg"
     },
     {
       "id": 2,
@@ -206,7 +236,7 @@
           "url": "https://thehobbynexus.com/"
         }
       ],
-      "image": null
+      "image": "/images/hobby-nexus.jpg"
     },
     {
       "id": 4,
@@ -230,47 +260,7 @@
           "url": "https://apps.apple.com/us/app/housemateuk/id6748903721"
         }
       ],
-      "image": null
-    },
-    {
-      "id": 5,
-      "title": "Prove IT (PAWS)",
-      "category": "Pet nutrition",
-      "icon": "paw",
-      "tags": [
-        "Food scanning",
-        "Subscriptions",
-        "API integrations"
-      ],
-      "description": "Pet owners scan food images to check calories, fat and other nutrients. The app uses pet profiles and dietary needs to recommend what to feed each pet.",
-      "contribution": "I built the complete backend, including APIs, database architecture, subscription logic, nutrition analysis, recommendations and third-party integrations.",
-      "links": [
-        {
-          "label": "App Store",
-          "url": "https://apps.apple.com/us/app/paws-apps/id6745771125"
-        }
-      ],
-      "image": null
-    },
-    {
-      "id": 6,
-      "title": "TradeSupportPros",
-      "category": "Professional directory",
-      "icon": "screwdriver-wrench",
-      "tags": [
-        "Search",
-        "Provider listings",
-        "Accounts"
-      ],
-      "description": "Customers can search a directory of tradespeople and review provider profiles. Service providers manage accounts, applications and listings.",
-      "contribution": "I developed application features and data workflows for the directory, with a focus on backend maintenance and production reliability.",
-      "links": [
-        {
-          "label": "Website",
-          "url": "https://www.tradesupportpros.com/"
-        }
-      ],
-      "image": null
+      "image": "/images/housemate.jpg"
     },
     {
       "id": 7,
@@ -290,7 +280,7 @@
           "url": "https://play.google.com/store/apps/details?id=com.slayedbysheesh.app"
         }
       ],
-      "image": null
+      "image": "/images/sis.jpg"
     }
   ],
   "timelineItems": [
@@ -378,25 +368,16 @@
     "cta_primary_label": "View Projects",
     "cta_primary_href": "#projects",
     "cta_primary_icon": "fas fa-project-diagram",
-    "cta_secondary_label": "Download résumé",
+    "cta_secondary_label": "Download Resume",
     "cta_secondary_href": "/Jobaed_Bhuiyan_Resume.pdf",
     "cta_secondary_icon": "fas fa-download",
     "stat1_target": "3",
     "stat1_suffix": "+",
-    "stat1_label": "Years of\nExperience",
-    "stat2_target": "8",
-    "stat2_suffix": "",
-    "stat2_label": "Featured\nProjects",
-    "portrait_image": "/images/hero-profile-transparent.png",
-    "badge1_title": "Real-time systems",
-    "badge1_subtitle": "Auctions & messaging",
-    "badge1_icon": "fas fa-bolt",
-    "badge2_title": "Backend Engineer",
-    "badge2_subtitle": "Creative Wisdom",
-    "badge2_status": "Senior",
-    "badge2_icon": "fab fa-laravel",
-    "badge3_metric": "50+",
-    "badge3_subtitle": "Developers led at Softvence"
+    "stat1_label": "Years of Experience",
+    "stat2_target": "55",
+    "stat2_suffix": "+",
+    "stat2_label": "Projects Shipped",
+    "portrait_image": "/images/hero-profile-transparent.png"
   },
   "aboutSettings": {
     "badge": "Who I Am",
@@ -422,7 +403,7 @@
     "badge": "My Portfolio",
     "title_prefix": "Featured",
     "title_highlight": "Projects",
-    "description": "Eight projects across commerce, mobile services and community platforms. Each includes the features I worked on and my role in delivery.",
+    "description": "Six projects across commerce, mobile services and community platforms. Each includes the features I worked on and my role in delivery.",
     "cta_label": "More work on GitHub",
     "cta_href": "https://github.com/medevjb"
   },

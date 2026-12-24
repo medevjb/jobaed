@@ -14,7 +14,7 @@ export default function Skills({ skills, settings }) {
 
                 <div className="tech-grid">
                     {skills.map((skill, index) => (
-                        <div className={`tech-card ${index === 0 ? 'featured' : ''}`} key={skill.name}>
+                        <div className={`tech-card ${index === 0 ? 'featured' : ''}`} id={`skill-${skill.id}`} key={skill.id}>
                             <div className="tech-icon" style={{ color: index === 0 ? 'white' : skill.color }}>
                                 <i className={skill.icon}></i>
                             </div>

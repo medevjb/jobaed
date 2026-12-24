@@ -73,7 +73,11 @@ export default function Projects({ projects, settings }) {
                     {projects.map((project, index) => (
                         <div className={`project-card-horizontal ${index % 2 === 1 ? 'reverse' : ''}`} key={project.id}>
                             <div className="project-image-wrapper">
-                                {project.image ? <ProjectImage project={project} /> : (
+                                {project.image ? (
+                                    <div className="project-screenshot" style={{ '--preview': `url("${project.image}")` }}>
+                                        <div><ProjectImage project={project} /></div>
+                                    </div>
+                                ) : (
                                     <div className="project-symbol" aria-hidden="true">
                                         <i className={`fas fa-${project.icon}`} />
                                     </div>

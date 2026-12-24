@@ -1,98 +1,59 @@
 import { useState } from 'react';
-import useReveal from '../hooks/useReveal';
 
 export default function Contact({ settings, socialLinks }) {
-    const [ref, visible] = useReveal();
-    const [form, setForm] = useState({ name: '', email: '', message: '' });
+    const [copyStatus, setCopyStatus] = useState('');
+    const email = settings.email_value;
 
-    const handleChange = (e) => {
-        setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-    };
+    async function copyEmail() {
+        try {
+            await navigator.clipboard.writeText(email);
+            setCopyStatus('Copied');
+        } catch {
+            setCopyStatus('Select the address to copy it manually.');
+        }
+    }
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        const subject = encodeURIComponent(`Portfolio inquiry from ${form.name}`);
-        const body = encodeURIComponent(`${form.message}\n\n${form.name} <${form.email}>`);
-        window.location.href = `mailto:${settings.email_value}?subject=${subject}&body=${body}`;
-    };
+    function openDraft(event) {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const name = data.get('name').trim();
+        const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+        const body = encodeURIComponent(`${data.get('message').trim()}\n\n${name} <${data.get('email')}>`);
+        window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    }
 
     return (
-        <section id="contact" ref={ref} className={`contact fade-in-up ${visible ? 'visible' : ''}`}>
-            <div className="container">
-                <div className="section-header text-center">
-                    <span className="section-subtitle-badge">{settings.badge}</span>
-                    <h2 className="section-title">{settings.title_prefix} <span className="gradient-text">{settings.title_highlight}</span></h2>
-                    <p className="section-subtitle">{settings.subtitle}</p>
-                </div>
-
-                <div className="contact-grid">
-                    <div className="contact-info">
-                        <div className="info-card">
-                            <div className="icon-box"><i className="fas fa-envelope"></i></div>
-                            <div>
-                                <h4>{settings.email_label}</h4>
-                                <p><a href={`mailto:${settings.email_value}`}>{settings.email_value}</a></p>
-                            </div>
-                        </div>
-                        <div className="info-card">
-                            <div className="icon-box"><i className="fas fa-map-marker-alt"></i></div>
-                            <div>
-                                <h4>{settings.location_label}</h4>
-                                <p>{settings.location_value}</p>
-                            </div>
-                        </div>
-
-                        <div className="info-card">
-                            <div className="icon-box"><i className="fas fa-phone"></i></div>
-                            <div>
-                                <h4>Phone</h4>
-                                <p><a href={`tel:${settings.phone.replaceAll(' ', '')}`}>{settings.phone}</a></p>
-                            </div>
-                        </div>
-
-                        <div className="social-links">
-                            {socialLinks.filter((link) => link.show_in_contact).map((link) => (
-                                <a aria-label={link.platform} href={link.url} className="social-btn" key={link.id}>
-                                    <i className={link.icon}></i>
-                                </a>
-                            ))}
-                        </div>
+        <section id="contact" className="contact" aria-labelledby="contact-title">
+            <div className="container contact-grid">
+                <div className="contact-details">
+                    <h2 id="contact-title">{settings.badge}</h2>
+                    <p>{settings.subtitle}</p>
+                    <div className="contact-address">
+                        <a href={`mailto:${email}`}>{email}</a>
+                        <button type="button" onClick={copyEmail} aria-label="Copy email address">
+                            <i className="far fa-copy" aria-hidden="true" /> {copyStatus === 'Copied' ? 'Copied' : 'Copy'}
+                        </button>
+                        {copyStatus && copyStatus !== 'Copied' && <small role="status">{copyStatus}</small>}
                     </div>
-
-                    <form className="contact-form" onSubmit={handleSubmit}>
-                        <div className="form-group">
-                            <input
-                                type="text"
-                                name="name"
-                                placeholder="Your Name"
-                                value={form.name}
-                                onChange={handleChange}
-                                required
-                            />
-                        </div>
-                        <div className="form-group">
-                            <input
-                                type="email"
-                                name="email"
-                                placeholder="Your Email"
-                                value={form.email}
-                                onChange={handleChange}
-                                required
-                            />
-                        </div>
-                        <div className="form-group">
-                            <textarea
-                                rows="5"
-                                name="message"
-                                placeholder="Tell me about your project"
-                                value={form.message}
-                                onChange={handleChange}
-                                required
-                            ></textarea>
-                        </div>
-                        <button type="submit" className="btn btn-primary btn-block">Open Email App <i className="fas fa-paper-plane"></i></button>
-                    </form>
+                    <a href={`tel:${settings.phone.replaceAll(' ', '')}`}>{settings.phone}</a>
+                    <p>{settings.location_value}</p>
+                    <div className="contact-profiles">
+                        {socialLinks.filter(link => link.show_in_contact && link.url).map(link => (
+                            <a key={link.id} href={link.url} aria-label={link.platform} title={link.platform}>
+                                {link.platform === "X" ? "𝕏" : <i className={link.icon} aria-hidden="true" />}
+                            </a>
+                        ))}
+                    </div>
                 </div>
+                <form className="contact-form" onSubmit={openDraft}>
+                    <label>Name<input name="name" autoComplete="name" placeholder="Your name" required /></label>
+                    <label>Email<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
+                    <label>Message<textarea name="message" rows="5" placeholder="What are you working on?" required /></label>
+                    <div className="contact-submit">
+                        <button type="submit" className="btn btn-primary">Open email app <span aria-hidden="true">↗</span></button>
+                        <small>Review your draft and press Send in your email app.</small>
+                    </div>
+                </form>
             </div>
         </section>
     );
